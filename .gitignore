@@ -1,4 +1,5 @@
 /target/
+AGENTS.md
 **/*.rs.bk
 *.swp
 *.swo

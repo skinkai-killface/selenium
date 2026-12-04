@@ -454,11 +454,9 @@ pub fn execute_pipeline(
         expanded.push(expand_command(spec, last_status, state)?);
     }
 
-    // Fast path for a single non-background command: assignments, builtins, or auto-cd.
     if !background && expanded.len() == 1 {
         let cmd = &expanded[0];
         if cmd.args.is_empty() {
-            // Standalone `VAR=val` assignment(s) without a command.
             resolve_fds(&cmd.redirects, None, None)?;
             for (k, v) in &cmd.env_overrides {
                 unsafe {
@@ -518,7 +516,6 @@ pub fn execute_pipeline(
             };
         }
 
-        // Zsh-style auto-cd: a lone directory name (not an executable) enters that directory.
         if cmd.args.len() == 1
             && cmd.env_overrides.is_empty()
             && should_autocd(prog, state.path_cache)

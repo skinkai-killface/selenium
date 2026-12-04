@@ -35,7 +35,6 @@ pub fn highlight_line(
             continue;
         }
 
-        // Chain & pipe operators.
         if let Some((op, len)) = match_chain_or_redirect(&line[i..], expect_cmd) {
             out.push_str(SYN_OPERATOR);
             out.push_str(op);
@@ -47,7 +46,6 @@ pub fn highlight_line(
             continue;
         }
 
-        // Scan one word (respecting quotes and escapes).
         let start = i;
         let mut in_single = false;
         let mut in_double = false;

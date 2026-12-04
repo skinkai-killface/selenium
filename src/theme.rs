@@ -93,7 +93,6 @@ pub fn push_pill(out: &mut String, bg: Rgb, fg: Rgb, content: &str) {
     }
 }
 
-// Material 3 Dark Tonal Palette
 pub const PRIMARY_RGB: Rgb = Rgb(208, 188, 255); // #D0BCFF
 pub const PRIMARY_CONTAINER_RGB: Rgb = Rgb(62, 52, 99); // #3E3463
 pub const ON_PRIMARY_CONTAINER_RGB: Rgb = Rgb(234, 221, 255); // #EADDFF
@@ -112,7 +111,6 @@ pub const SURFACE_CONTAINER_RGB: Rgb = Rgb(36, 35, 44); // #24232C
 pub const ON_SURFACE_RGB: Rgb = Rgb(230, 224, 233); // #E6E0E9
 pub const ON_SURFACE_VARIANT_RGB: Rgb = Rgb(147, 143, 153); // #938F99
 
-// Preformatted ANSI constants
 pub const PRIMARY: &str = "\x1b[38;2;208;188;255m";
 pub const PRIMARY_CONTAINER_BG: &str = "\x1b[48;2;62;52;99m";
 pub const ON_PRIMARY_CONTAINER: &str = "\x1b[38;2;234;221;255m";
@@ -126,7 +124,6 @@ pub const ON_SURFACE: &str = "\x1b[38;2;230;224;233m";
 pub const ON_SURFACE_VARIANT: &str = "\x1b[38;2;147;143;153m";
 pub const OUTLINE: &str = "\x1b[38;2;102;98;112m"; // #666270
 
-// Syntax highlighting tones
 pub const SYN_CMD_VALID: &str = "\x1b[38;2;166;227;161m"; // #A6E3A1
 pub const SYN_CMD_INVALID: &str = "\x1b[38;2;243;139;168m"; // #F38BA8
 pub const SYN_OPERATOR: &str = PRIMARY;

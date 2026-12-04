@@ -198,7 +198,6 @@ impl History {
             }
         }
 
-        // Higher score first; on tie, more recent (`idx` larger) first.
         scored.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| b.1.cmp(&a.1)));
         scored.into_iter().map(|(_, _, s)| s).collect()
     }
@@ -207,12 +206,10 @@ impl History {
 fn fuzzy_score(candidate: &str, query_lower: &str) -> Option<i32> {
     let cand_lower = candidate.to_lowercase();
     if let Some(pos) = cand_lower.find(query_lower) {
-        // Strong bonus for exact substring match; earlier position scores higher.
         let bonus = if pos == 0 { 200 } else { 100 };
         return Some(bonus - (pos as i32).min(50));
     }
 
-    // Subsequence match fallback.
     let mut score = 0i32;
     let mut prev_match: Option<usize> = None;
     let mut cand_chars = cand_lower.char_indices();

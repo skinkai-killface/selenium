@@ -508,7 +508,6 @@ impl LineEditor {
         loop {
             let key = read_key()?;
 
-            // Handle active Tab completion menu first.
             if self.menu.is_some() {
                 match key {
                     Key::Tab | Key::Down | Key::Right => {
@@ -774,7 +773,6 @@ impl LineEditor {
             );
             let _ = write!(self.render_buf, " {ON_SURFACE}{}{RESET}", self.search_query);
 
-            // Lines 2..: rounded card with up to 6 matching history items
             let card_w = cols.saturating_sub(2).clamp(24, 78);
             let inner_w = card_w.saturating_sub(2);
             self.render_buf.push_str("\r\n");
@@ -959,7 +957,6 @@ impl LineEditor {
         }
         let mut end_row = total_cols / cols;
 
-        // Render interactive Material 3 Tab menu below the input line if active.
         if let Some(ref menu) = self.menu {
             let menu_rows = render_tab_menu(&mut self.render_buf, menu, cols);
             end_row += menu_rows;
@@ -1032,7 +1029,6 @@ fn render_tab_menu(out: &mut String, menu: &TabMenu, cols: usize) -> usize {
     let num_rows = menu.candidates.len().div_ceil(num_cols);
     let inner_w = (num_cols * cell_w).min(max_inner);
 
-    // Top rounded border
     out.push_str("\r\n");
     out.push_str(OUTLINE);
     out.push('╭');
@@ -1102,7 +1098,6 @@ fn render_tab_menu(out: &mut String, menu: &TabMenu, cols: usize) -> usize {
         out.push_str(RESET);
     }
 
-    // Bottom rounded border
     out.push_str("\r\n");
     out.push_str(OUTLINE);
     out.push('╰');
