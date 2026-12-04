@@ -1,0 +1,12 @@
+[package]
+name = "selenium"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Fast interactive Unix shell in Rust with Material You 3 prompt, $PATH caching, frecency navigation, and fish/zsh/bash ergonomics"
+keywords = ["shell", "terminal", "cli", "posix", "rust"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+libc = "0.2"
+thiserror = "2"
