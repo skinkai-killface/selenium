@@ -9,6 +9,7 @@ use selenium::executor::{
     ExecOutcome, ShellState, TerminalControl, execute_program, reap_finished_children, source_file,
     take_sigint,
 };
+use selenium::fetch::show_startup_fetch;
 use selenium::history::History;
 use selenium::jobs::JobTable;
 use selenium::line_editor::{
@@ -149,6 +150,7 @@ fn main() {
 
     if rt.term.is_interactive {
         rt.load_rc();
+        show_startup_fetch(&mut rt.path_cache);
         let mut prompt = Prompt::new();
         let mut editor = LineEditor::new();
         let mut stdout_writer = BufWriter::new(io::stdout());

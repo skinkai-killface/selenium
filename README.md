@@ -4,6 +4,8 @@ A fast, ergonomic interactive Unix shell written in Rust. Combines POSIX/bash ex
 
 ## Features
 
+- **Startup System Fetch**:
+  - Runs `fastfetch` automatically on interactive startup when installed, or falls back to a fast built-in Rust fetch with per-distro ASCII logos (and strips ANSI color codes automatically in headless/non-graphical TTYs).
 - **Material You 3 Terminal UI**:
   - Two-line tonal pill prompt (` ... `) with path, direct `.git/HEAD` branch reading (including worktrees and detached HEAD), active jobs badge, execution timer (`>= 500ms`), and non-zero exit badge.
   - Interactive rounded Tab-completion grid (`Tab` / `Shift+Tab` / arrows) and `Ctrl+R` fuzzy history search overlay.
